@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhoneX Store – Thanh toán</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-wrap">
+        <a class="logo" href="index.html">Phone<span>X</span></a>
+        <nav class="nav">
+          <a href="index.html" class="active">Trang chủ</a>
+          <a href="shop.html">Sản phẩm</a>
+          <a href="aboutus.html">Về chúng tôi</a>
+          <a href="CartHistory.html">Lịch sử Mua hàng</a>
+          <a href="cart.html" class="nav-cart"
+            >Giỏ hàng <span id="cart-count" class="badge">0</span></a
+          >
+          <a href="admin.html">Quản trị</a>
+          <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+        </nav>
+      </div>
+    </header>
+    <main class="section">
+      <div class="container checkout">
+        <div class="checkout-form">
+          <h1>Thông tin thanh toán</h1>
+          <form id="checkout-form" novalidate>
+            <div class="form-row">
+              <label>Họ và tên <span class="req">*</span></label>
+              <input
+                type="text"
+                id="fullname"
+                placeholder="VD: Nguyễn Văn A"
+                required
+              />
+              <small class="error" data-for="fullname"></small>
+            </div>
+            <div class="form-row">
+              <label>Số điện thoại <span class="req">*</span></label>
+              <input
+                type="tel"
+                id="phone"
+                placeholder="VD: 09xxxxxxxx"
+                required
+              />
+              <small class="error" data-for="phone"></small>
+            </div>
+            <div class="form-row">
+              <label>Email</label>
+              <input type="email" id="email" placeholder="VD: ban@abc.com" />
+              <small class="error" data-for="email"></small>
+            </div>
+            <div class="form-row">
+              <label>Địa chỉ <span class="req">*</span></label>
+              <textarea
+                id="address"
+                rows="3"
+                placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"
+                required
+              ></textarea>
+              <small class="error" data-for="address"></small>
+            </div>
+            <div class="form-grid">
+              <div class="form-row">
+                <label>Khu vực</label>
+                <select id="region">
+                  <option value="noidung">Nội thành</option>
+                  <option value="ngoai">Ngoại thành</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label>Phương thức</label>
+                <select id="payment">
+                  <option value="cod">Thanh toán khi nhận hàng</option>
+                  <option value="bank">Chuyển khoản</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Đặt hàng</button>
+          </form>
+        </div>
+        <aside class="checkout-summary">
+          <h2>Đơn hàng của bạn</h2>
+          <div id="checkout-items" class="mini-list">
+            <!-- JS render sản phẩm -->
+          </div>
+          <div class="summary-row">
+            <span>Tạm tính</span><strong id="ck-subtotal">0 ₫</strong>
+          </div>
+          <div class="summary-row">
+            <span>Phí vận chuyển</span><strong id="ck-shipping">0 ₫</strong>
+          </div>
+          <div class="summary-row total">
+            <span>Tổng cộng</span><strong id="ck-grand">0 ₫</strong>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="logo logo--footer">Phone<span>X</span></div>
+        <p>© 2025 PhoneX Store.</p>
+      </div>
+    </footer>
+
+    <script src="js/vendor/main.js"></script>
+
+    <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const checkoutForm = document.getElementById("checkout-form");
+    const ckItems = document.getElementById("checkout-items");
+    const ckSubtotalEl = document.getElementById("ck-subtotal");
+    const ckGrandEl = document.getElementById("ck-grand");
+
+    // Lấy giỏ hàng và chỉ lấy sản phẩm đã tick
+    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    let selectedItems = cart.filter(item => item.checked);
+
+    function renderCheckout() {
+      ckItems.innerHTML = "";
+      let subtotal = 0;
+
+      selectedItems.forEach(item => {
+        const price = parseInt(item.price.replace(/\D/g, "")) || 0;
+        const total = price * item.qty;
+        subtotal += total;
+
+        const div = document.createElement("div");
+        div.classList.add("checkout-item");
+        div.innerHTML = `
+          <div><b>${item.name}</b> - SL: ${item.qty}</div>
+          <div>${total.toLocaleString()} ₫</div>
+        `;
+        ckItems.appendChild(div);
+      });
+
+      ckSubtotalEl.textContent = subtotal.toLocaleString() + " ₫";
+      ckGrandEl.textContent = subtotal.toLocaleString() + " ₫";
+    }
+
+    renderCheckout();
+
+    checkoutForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      if (selectedItems.length === 0) {
+        alert("Vui lòng chọn sản phẩm để thanh toán!");
+        return;
+      }
+
+      // Lấy thông tin khách hàng từ form
+      const orderInfo = {
+        name: document.getElementById("fullname").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        email: document.getElementById("email").value,
+        items: selectedItems,
+        date: new Date().toLocaleString(),
+      };
+
+      // Lưu vào lịch sử đơn hàng
+      let history = JSON.parse(localStorage.getItem("orderHistory") || "[]");
+      history.push(orderInfo);
+      localStorage.setItem("orderHistory", JSON.stringify(history));
+
+      // ✅ Cập nhật lại số lượng trong kho (products)
+      let products = JSON.parse(localStorage.getItem("products") || "[]");
+      selectedItems.forEach(item => {
+        const p = products.find(pr => pr.name === item.name);
+        if (p) {
+          p.quantity = Math.max(0, p.quantity - item.qty); // không cho âm
+        }
+      });
+      localStorage.setItem("products", JSON.stringify(products));
+
+      // Giữ lại sản phẩm chưa tick trong giỏ
+      let remaining = cart.filter(item => !item.checked);
+      localStorage.setItem("cart", JSON.stringify(remaining));
+
+      alert("Thanh toán thành công! Đơn hàng đã được lưu.");
+      window.location.href = "CartHistory.html";
+    });
+  });
+</script>
+
+  </body>
+</html>

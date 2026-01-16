@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneX Store – Giỏ hàng</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a class="logo" href="index.html">Phone<span>X</span></a>
+      <nav class="nav">
+        <a href="index.html" class="active">Trang chủ</a>
+        <a href="shop.html">Sản phẩm</a>
+        <a href="aboutus.html">Về chúng tôi</a>
+        <a href="CartHistory.html">Lịch sử Mua Hàng</a>
+        <a href="cart.html" class="nav-cart">Giỏ hàng <span id="cart-count" class="badge">0</span></a>
+        <a href="admin.html">Quản trị</a>
+          <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1>Giỏ hàng</h1>
+      <div class="cart">
+        <div class="cart-list">
+          <table class="table" id="cart-table">
+            <thead>
+              <tr>
+                <th>Chọn sản phẩm</th>
+                <th>Tên Sản phẩm</th>
+                <th>Hình ảnh</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- JS render dòng sản phẩm -->
+            </tbody>
+          </table>
+        </div>
+        <aside class="cart-summary">
+          <h2>Tổng kết</h2>
+          <div class="summary-row"><span>Tạm tính</span><strong id="subtotal">0 ₫</strong></div>
+          <div class="summary-row"><span>Phí vận chuyển</span><strong id="shipping">0 ₫</strong></div>
+          <div class="summary-row total"><span>Tổng cộng</span><strong id="grand-total">0 ₫</strong></div>
+          <a class="btn btn-primary" href="checkout.html">Thanh toán</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo logo--footer">Phone<span>X</span></div>
+        <p>© 2025 PhoneX Store. Bảo lưu mọi quyền.</p>
+      </div>
+      <ul>
+        <li><strong>Liên hệ</strong></li>
+        <li>Email: support@phonex.vn</li>
+        <li>Hotline: 1900 1234</li>
+      </ul>
+      <ul>
+        <li><strong>Chính sách</strong></li>
+        <li>Bảo hành</li>
+        <li>Đổi trả</li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/Website/cart.js"></script>
+
+</body>
+</html>

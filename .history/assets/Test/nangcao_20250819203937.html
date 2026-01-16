@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi" ng-app="demoApp">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: Geolocation • Media • Countdown • AngularJS</title>
+  <!-- AngularJS 1.x -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <style>
+    :root { --bg:#0f172a; --card:#111827; --muted:#94a3b8; --pri:#22c55e; --accent:#38bdf8; }
+    *{box-sizing:border-box} body{margin:0;font:16px/1.5 system-ui,Segoe UI,Roboto,Helvetica,Arial;color:#e5e7eb;background:var(--bg)}
+    .wrap{max-width:980px;margin:40px auto;padding:0 16px}
+    .grid{display:grid;gap:16px}
+    @media(min-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    .card{background:var(--card);border:1px solid #1f2937;border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+    h1{font-size:28px;margin:0 0 6px}
+    h2{font-size:20px;margin:0 0 8px}
+    p.muted{color:var(--muted);margin-top:0}
+    button, .btn{background:var(--accent);color:#00131d;border:0;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    input[type="datetime-local"], input[type="file"], input[type="text"], input[type="number"]{width:100%;max-width:320px;background:#0b1220;border:1px solid #203048;color:#e5e7eb;border-radius:10px;padding:10px}
+    .kpi{display:flex;gap:12px;margin:10px 0}
+    .kpi div{flex:1;background:#0b1220;border:1px solid #203048;border-radius:12px;padding:14px;text-align:center}
+    .kpi .num{font-size:28px;font-weight:800}
+    .good{color:var(--pri)}
+    .warn{color:#fbbf24}
+    .bad{color:#f87171}
+    .small{font-size:12px;color:var(--muted)}
+    a{color:var(--accent)}
+    video, audio{width:100%;border-radius:12px;border:1px solid #203048;background:#0b1220}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#0b1220;border:1px solid #203048;color:var(--muted);font-size:12px}
+  </style>
+</head>
+<body ng-controller="MainCtrl as vm">
+  <div class="wrap">
+    <h1>Demo: 4 tính năng với JavaScript cơ bản</h1>
+    <p class="muted">Bao gồm: <span class="pill">Geolocation</span> <span class="pill">Media</span> <span class="pill">Countdown (Flash Sale)</span> <span class="pill">AngularJS 1.x</span></p>
+
+    <div class="grid">
+      <!-- 1) GEOLOCATION -->
+      <section class="card">
+        <h2>1) Geolocation (tìm vị trí hiện tại)</h2>
+        <p class="small">Yêu cầu HTTPS và người dùng cho phép truy cập vị trí.</p>
+        <div class="row">
+          <button ng-click="vm.getLocation()">Lấy vị trí của tôi</button>
+          <span ng-if="vm.geoStatus" class="small">{{vm.geoStatus}}</span>
+        </div>
+        <div ng-if="vm.coords" style="margin-top:10px">
+          <div class="kpi">
+            <div><div class="small">Latitude</div><div class="num">{{vm.coords.lat}}</div></div>
+            <div><div class="small">Longitude</div><div class="num">{{vm.coords.lng}}</div></div>
+            <div><div class="small">Accuracy (m)</div><div class="num">{{vm.coords.acc}}</div></div>
+          </div>
+          <p>Map nhanh: <a target="_blank" rel="noopener" ng-href="https://www.google.com/maps?q={{vm.coords.lat}},{{vm.coords.lng}}">Mở trên Google Maps</a></p>
+        </div>
+      </section>
+
+      <!-- 2) MEDIA -->
+      <section class="card">
+        <h2>2) Media (chọn file để phát)</h2>
+        <p class="small">Không dùng nguồn ngoài – hãy chọn file <em>video</em> hoặc <em>audio</em> từ máy bạn.</p>
+        <div class="row">
+          <label>
+            <span class="small">Chọn Video</span><br/>
+            <input type="file" accept="video/*" ng-change="vm.loadVideo(videoInput)" ng-model="vm._dummyV" 
+                   onchange="angular.element(this).scope().vm.loadVideo(this)"/>
+          </label>
+          <label>
+            <span class="small">Chọn Audio</span><br/>
+            <input type="file" accept="audio/*" ng-change="vm.loadAudio(audioInput)" ng-model="vm._dummyA" 
+                   onchange="angular.element(this).scope().vm.loadAudio(this)"/>
+          </label>
+        </div>
+        <div style="margin-top:10px" ng-if="vm.videoUrl">
+          <video controls playsinline src="" id="demoVideo"></video>
+        </div>
+        <div style="margin-top:10px" ng-if="vm.audioUrl">
+          <audio controls src="" id="demoAudio"></audio>
+        </div>
+      </section>
+
+      <!-- 3) COUNTDOWN FLASH SALE -->
+      <section class="card">
+        <h2>3) Countdown Clock (Flash Sale)</h2>
+        <p class="small">Thiết lập thời điểm kết thúc, bộ đếm sẽ chạy và tự động khóa mua khi hết giờ.</p>
+        <div class="row">
+          <input type="datetime-local" ng-model="vm.saleEndsAtStr" ng-change="vm.setSaleEnd()" />
+          <button class="btn" ng-click="vm.setPlusMinutes(15)">+15 phút</button>
+          <button class="btn" ng-click="vm.setPlusMinutes(60)">+60 phút</button>
+        </div>
+        <div class="kpi">
+          <div><div class="small">Ngày kết thúc</div><div class="num">{{vm.saleEndsAt | date:'dd/MM/yyyy HH:mm:ss'}}</div></div>
+          <div><div class="small">Trạng thái</div>
+            <div class="num" ng-class="{'good': vm.left.total>0, 'bad': vm.left.total<=0}">
+              {{ vm.left.total>0 ? 'Đang diễn ra' : 'Đã kết thúc' }}
+            </div>
+          </div>
+        </div>
+        <div class="kpi">
+          <div><div class="small">Ngày</div><div class="num">{{vm.left.days}}</div></div>
+          <div><div class="small">Giờ</div><div class="num">{{vm.left.hours}}</div></div>
+          <div><div class="small">Phút</div><div class="num">{{vm.left.minutes}}</div></div>
+          <div><div class="small">Giây</div><div class="num">{{vm.left.seconds}}</div></div>
+        </div>
+        <div class="row">
+          <button ng-disabled="vm.left.total<=0" class="btn">Mua ngay với giá Flash</button>
+          <span class="small" ng-if="vm.left.total<=0">Flash sale đã kết thúc – hẹn lần sau!</span>
+        </div>
+      </section>
+
+      <!-- 4) ANGULARJS MINI SHOP -->
+      <section class="card">
+        <h2>4) AngularJS: Mini Shop ràng buộc dữ liệu</h2>
+        <div class="row">
+          <input type="text" ng-model="vm.product.name" placeholder="Tên sản phẩm" />
+          <input type="number" ng-model="vm.product.price" placeholder="Giá gốc" />
+          <input type="number" ng-model="vm.product.salePrice" placeholder="Giá flash" />
+        </div>
+        <p>
+          <strong>{{vm.product.name || 'Sản phẩm demo'}}</strong><br/>
+          Giá gốc: <span class="mono">{{vm.product.price | currency:'₫':0}}</span> –
+          Giá flash: <span class="mono good">{{vm.product.salePrice | currency:'₫':0}}</span>
+        </p>
+        <p class="small">Còn lại: <span class="mono">{{vm.left.days}}d {{vm.left.hours}}h {{vm.left.minutes}}m {{vm.left.seconds}}s</span></p>
+      </section>
+    </div>
+
+    <p class="small" style="margin-top:24px">© Demo học tập. Không thu thập dữ liệu; mọi xử lý chạy trên trình duyệt.</p>
+  </div>
+
+  <script>
+    // AngularJS App
+    angular.module('demoApp', [])
+      .controller('MainCtrl', ['$scope', '$interval', function($scope, $interval){
+        var vm = this;
+        // --- Geolocation ---
+        vm.geoStatus = '';
+        vm.coords = null;
+        vm.getLocation = function(){
+          if(!('geolocation' in navigator)){
+            vm.geoStatus = 'Trình duyệt không hỗ trợ Geolocation.';
+            $scope.$applyAsync();
+            return;
+          }
+          vm.geoStatus = 'Đang lấy vị trí...';
+          navigator.geolocation.getCurrentPosition(function(pos){
+            vm.coords = {
+              lat: pos.coords.latitude.toFixed(6),
+              lng: pos.coords.longitude.toFixed(6),
+              acc: Math.round(pos.coords.accuracy)
+            };
+            vm.geoStatus = 'Đã lấy vị trí thành công.';
+            $scope.$applyAsync();
+          }, function(err){
+            const map = {1:'Người dùng từ chối',2:'Không xác định vị trí',3:'Hết thời gian'};
+            vm.geoStatus = 'Lỗi: ' + (map[err.code] || err.message);
+            $scope.$applyAsync();
+          }, {enableHighAccuracy:true, timeout:10000, maximumAge:0});
+        };
+
+        // --- Media loaders (local files) ---
+        vm.videoUrl = '';
+        vm.audioUrl = '';
+        vm._videoEl = null;
+        vm._audioEl = null;
+        window.addEventListener('DOMContentLoaded', function(){
+          vm._videoEl = document.getElementById('demoVideo');
+          vm._audioEl = document.getElementById('demoAudio');
+        });
+        vm.loadVideo = function(input){
+          if(!input || !input.files || !input.files[0]) return;
+          if(vm.videoUrl) URL.revokeObjectURL(vm.videoUrl);
+          vm.videoUrl = URL.createObjectURL(input.files[0]);
+          if(vm._videoEl){ vm._videoEl.src = vm.videoUrl; vm._videoEl.play().catch(()=>{}); }
+          $scope.$applyAsync();
+        };
+        vm.loadAudio = function(input){
+          if(!input || !input.files || !input.files[0]) return;
+          if(vm.audioUrl) URL.revokeObjectURL(vm.audioUrl);
+          vm.audioUrl = URL.createObjectURL(input.files[0]);
+          if(vm._audioEl){ vm._audioEl.src = vm.audioUrl; vm._audioEl.play().catch(()=>{}); }
+          $scope.$applyAsync();
+        };
+
+        // --- Countdown (Flash Sale) ---
+        vm.saleEndsAt = new Date(Date.now() + 30*60*1000); // mặc định +30 phút
+        vm.saleEndsAtStr = new Date(vm.saleEndsAt.getTime() - vm.saleEndsAt.getTimezoneOffset()*60000).toISOString().slice(0,16);
+        vm.left = {total:0, days:0, hours:0, minutes:0, seconds:0};
+        function computeLeft(){
+          var now = new Date();
+          var total = vm.saleEndsAt - now;
+          total = Math.max(0, total);
+          vm.left.total = total;
+          var s = Math.floor(total/1000);
+          vm.left.days = Math.floor(s/86400);
+          vm.left.hours = Math.floor((s%86400)/3600);
+          vm.left.minutes = Math.floor((s%3600)/60);
+          vm.left.seconds = s%60;
+        }
+        vm.setSaleEnd = function(){
+          if(!vm.saleEndsAtStr) return;
+          vm.saleEndsAt = new Date(vm.saleEndsAtStr);
+          computeLeft();
+        };
+        vm.setPlusMinutes = function(min){
+          vm.saleEndsAt = new Date(Date.now() + min*60*1000);
+          vm.saleEndsAtStr = new Date(vm.saleEndsAt.getTime() - vm.saleEndsAt.getTimezoneOffset()*60000).toISOString().slice(0,16);
+          computeLeft();
+        };
+        computeLeft();
+        $interval(computeLeft, 1000);
+
+        // --- Mini product for Angular binding ---
+        vm.product = { name: 'Tai nghe Bluetooth', price: 399000, salePrice: 249000 };
+      }]);
+  </script>
+</body>
+</html>

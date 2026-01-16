@@ -1,0 +1,46 @@
+:root{
+  --bg: #0b0d10;
+  --card: #11141a;
+  --muted: #9aa4b2;
+  --text: #e6ebf2;
+  --brand: #6aa6ff;
+  --brand-2: #7be2cf;
+  --danger: #ff6b6b;
+  --success: #22c55e;
+  --shadow: 0 10px 30px rgba(0,0,0,.25);
+  --radius: 16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;
+  background: radial-gradient(1200px 800px at 80% -10%, rgba(122,209,255,.12), transparent 70%),
+              radial-gradient(900px 600px at 10% 10%, rgba(123,226,207,.12), transparent 60%),
+              var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+
+img{max-width:100%;display:block}
+.container{width:min(1100px, 92%);margin-inline:auto}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:.9rem}
+.link{color:var(--brand)}
+.badge{background:var(--brand);
+    color:#081018; /* màu số lượng sản phẩm trong giỏ hàng */
+    border-radius:999px; /* chỉnh sửa hình dạng cho sl sản */
+    padding:.1rem .5rem;
+    font-size:.8rem} 
+.price{font-size:1.4rem;font-weight:700}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.7);backdrop-filter: blur(10px); border-bottom:1px solid rgba(255,255,255,.06)}
+.header-wrap{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0}
+.logo{font-size:1.3rem;font-weight:800;letter-spacing:.3px}
+.logo span{color:var(--brand)}
+.logo--footer{font-size:1.1rem;margin-bottom:.5rem}
+.nav{display:flex;gap:1rem;align-items:center}
+.nav a{color:var(--text);text-decoration:none;opacity:.85;padding:.4rem .6rem;border-radius:10px;transition:.2s}
+.nav a:hover{opacity:1;background:rgba(255,255,255,.06)}
+.nav a.active{background:linear-gradient(90deg, rgba(106,166,255,.25), rgba(123,226,207,.2));}

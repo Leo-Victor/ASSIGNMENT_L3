@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhoneX Store – Trang chủ</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/web/styleshow.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container header-wrap">
+        <a class="logo" href="index.html">Phone<span>X</span></a>
+        <nav class="nav">
+          <a href="index.html" class="active">Trang chủ</a>
+          <a href="shop.html">Sản phẩm</a>
+          <a href="aboutus.html">Về chúng tôi</a>
+          <a href="CartHistory.html">Lịch sử Mua hàng</a>
+          <a href="cart.html" class="nav-cart"
+            >Giỏ hàng <span id="cart-count" class="badge">0</span></a
+          >
+          <a href="admin.html">Quản trị</a>
+          <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+          <script>
+            function logout() {
+              localStorage.removeItem("currentUser");
+              window.location.href = "login.html";
+            }
+          </script>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <h1>Điện thoại mới nhất, giá tốt nhất</h1>
+            <p>Mua sắm dễ dàng – giao nhanh toàn quốc, bảo hành chính hãng.</p>
+            <div class="hero-cta">
+              <a href="shop.html" class="btn btn-primary">Mua ngay</a>
+              <a href="#featured" class="btn btn-outline">Xem nổi bật</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <!-- <div class="top-banner">
+              <div class="banner-slideshow">
+                <img src="images/Slides/Samsung_Ad.banner.png" alt="Slide 1" />
+                <img src="images/Slides/OPPO_Reno6_Banner.png" alt="Slide 2" />
+                <img src="images/Slides/Samsung_Ad.banner.png" alt="Slide 3" />
+                <img src="images/Slides/IPhone16.png" alt="Slide 4" />
+                <img src="images/Slides/OPPO_Moblie_Banner.png" alt="Slide 5" />
+              </div>
+            </div> -->
+            <div class="top-banner">
+              <div class="banner-slideshow">
+                <img
+                  src="images/Slides/slide1.jpg"
+                  alt="Slide 1"
+                  class="active"
+                />
+                <img src="images/Slides/slide2.jpg" alt="Slide 2" />
+                <img src="images/Slides/slide3.jpg" alt="Slide 3" />
+                <img src="images/Slides/slide4.jpg" alt="Slide 4" />
+                <img src="images/Slides/slide5.jpg" alt="Slide 5" />
+                <img src="images/Slides/slide6.jpg" alt="Slide 6" />
+                <img src="images/Slides/slide7.jpg" alt="Slide 6" />
+              </div>
+              <div class="dots"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section id="featured" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Sản phẩm nổi bật</h2>
+            <!-- Bỏ danh sách của admin.html, chia thành 1 hàng, mỗi hàng 4 cột để sản phẩm -->
+            <a class="link" href="shop.html">Xem tất cả →</a>
+          </div>
+          <div id="featured-list" class="grid products-grid">
+            <!-- JS sẽ render thẻ .product-card vào đây -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="logo logo--footer">Phone<span>X</span></div>
+          <p>© 2025 PhoneX Store. Bảo lưu mọi quyền.</p>
+        </div>
+        <ul>
+          <li><strong>Liên hệ</strong></li>
+          <li>Email: support@phonex.vn</li>
+          <li>Hotline: 1900 1234</li>
+        </ul>
+        <ul>
+          <li><strong>Chính sách</strong></li>
+          <li>Bảo hành</li>
+          <li>Đổi trả</li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- Gắn JS sau này -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const slides = document.querySelectorAll(".banner-slideshow img");
+        const dotsContainer = document.querySelector(".dots");
+        let currentIndex = 0;
+        let slideInterval;
+
+        // Tạo dots theo số lượng slide
+        slides.forEach((_, i) => {
+          const dot = document.createElement("span");
+          if (i === 0) dot.classList.add("active");
+          dot.addEventListener("click", () => showSlide(i));
+          dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll(".dots span");
+
+        function showSlide(index) {
+          slides[currentIndex].classList.remove("active");
+          dots[currentIndex].classList.remove("active");
+
+          currentIndex = (index + slides.length) % slides.length;
+
+          slides[currentIndex].classList.add("active");
+          dots[currentIndex].classList.add("active");
+        }
+
+        function startSlideShow() {
+          slideInterval = setInterval(() => {
+            showSlide(currentIndex + 1);
+          }, 2500); //tốc đô chuyển slide 2,5s
+        }
+
+        startSlideShow();
+      });
+    </script>
+    <script src="js/vendor/products.js"></script>
+    <script src="js/vendor/main.js"></script>
+    <script>
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if (!currentUser) {
+        window.location.href = "login.html";
+      }
+    </script>
+  </body>
+</html>

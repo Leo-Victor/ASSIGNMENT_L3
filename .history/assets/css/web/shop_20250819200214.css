@@ -1,0 +1,188 @@
+.products-grid {
+  display: grid; /* dùng grid layout để chia cột */
+  grid-template-columns: repeat(4, 1fr); /* chia làm 4 cột bằng nhau */
+  gap: 20px; /* khoảng cách giữa các item là 20px */
+}
+
+.product-card {
+  border: 1px solid black; /* viền đen */
+  padding: 10px; /* khoảng cách bên trong */
+  text-align: center; /* chữ canh giữa */
+  border-radius: 8px; /* bo tròn góc */
+  cursor: pointer; /* hiện con trỏ dạng hand khi hover */
+  transition: transform .12s ease, box-shadow .12s ease; /* hiệu ứng khi hover */
+  background: black; /* nền màu đen */
+}
+
+.product-card:hover {
+  transform: translateY(-2px); /* nhấc thẻ lên 2px */
+  box-shadow: 0 6px 20px rgba(0,0,0,.08); /* tạo bóng đổ mờ */
+}
+
+.product-card img {
+  width: 100%; /* chiếm toàn bộ chiều ngang card */
+  height: 200px; /* cố định chiều cao */
+  object-fit: cover; /* ảnh phủ đều, không méo */
+  border-radius: 6px; /* bo nhẹ góc ảnh */
+}
+
+.pagination {
+  text-align: center; /* canh giữa nút phân trang */
+  margin-top: 20px; /* cách phía trên 20px */
+}
+
+.pagination button {
+  margin: 0 5px; /* khoảng cách ngang giữa nút */
+  padding: 6px 12px; /* đệm trong nút */
+  cursor: pointer; /* con trỏ dạng hand khi hover */
+}
+
+.pagination .active {
+  background-color: #333; /* nền đen xám */
+  color: #fff; /* chữ trắng */
+}
+
+/* ===== Overlay modal 1000x1000 trước trang Sản phẩm ===== */
+.overlay {
+  position: fixed; /* giữ cố định khi cuộn */
+  inset: 0; /* phủ toàn màn hình (top,right,bottom,left = 0) */
+  background: rgba(0,0,0,.5); /* nền đen mờ */
+  display: none; /* mặc định ẩn */
+  align-items: center; /* căn giữa dọc nội dung */
+  justify-content: center; /* căn giữa ngang nội dung */
+  z-index: 700; /* nằm trên cùng (trước trang) */
+}
+
+.overlay.open { 
+  display: flex; /* khi thêm class .open thì hiện overlay dạng flex */
+}
+
+.overlay-modal {
+  width: 900px; /* chiều rộng modal */
+  height: 700px; /* chiều cao modal */
+  background: #fff; /* nền trắng */
+  border-radius: 12px; /* bo tròn góc */
+  box-shadow: 0 20px 60px rgba(0,0,0,.25); /* bóng đổ to */
+  position: relative; /* để định vị các phần tử con */
+  overflow: hidden; /* che phần vượt ra ngoài modal */
+}
+
+.overlay-header {
+  position: absolute; /* định vị tuyệt đối trong modal */
+  top: 8px; /* cách mép trên 8px */
+  right: 8px; /* cách mép phải 8px */
+  z-index: 2; /* đặt trên iframe để không bị che */
+}
+
+.overlay-close {
+  border: none; /* bỏ viền nút */
+  background: #000; /* nền đen */
+  color: #fff; /* chữ trắng */
+  padding: 8px 12px; /* khoảng cách trong nút */
+  border-radius: 6px; /* bo tròn nút */
+  cursor: pointer; /* con trỏ hand */
+}
+
+.overlay-iframe {
+  width: 100%; /* iframe chiếm toàn bộ chiều ngang modal */
+  height: 100%; /* iframe chiếm toàn bộ chiều cao modal */
+  border: 0; /* bỏ viền mặc định của iframe */
+}
+
+.product-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card.hovered {
+  transform: scale(1.05); /* phóng to nhẹ */
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2); /* đổ bóng */
+  cursor: pointer;
+}
+
+
+.product-image-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-image-wrapper img {
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.product-image-wrapper:hover img {
+  transform: scale(1.1); /* hiệu ứng phóng to khi hover */
+}
+
+.product-icons {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-image-wrapper:hover .product-icons {
+  opacity: 1; /* chỉ hiện icon khi hover */
+}
+
+.product-icons .icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.product-icons .icon:hover {
+  background: #ff6600;
+  color: white;
+}
+
+.image-modal {
+  display: none; 
+  position: fixed;
+  z-index: 9999;
+  padding-top: 60px;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.8);
+}
+
+.image-modal img {
+  margin: auto;
+  display: block;
+  max-width: 80%;
+  max-height: 80%;
+}
+
+.image-modal span {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.product-icons .heart-icon i {
+  font-size: 22px;   /* tăng kích thước tim */
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.product-icons .heart-icon:hover i {
+  transform: scale(1.2);  /* tim phóng to nhẹ khi hover */
+}
+
+.product-icons .heart-icon.filled i {
+  color: red;   /* màu đỏ khi yêu thích */
+}

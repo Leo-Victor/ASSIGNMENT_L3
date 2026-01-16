@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhoneX Store – Sản phẩm</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/web/shop.css">
+    
+    <style>
+
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-wrap">
+        <a class="logo" href="index.html">Phone<span>X</span></a>
+        <nav class="nav">
+          <a href="index.html" class="active">Trang chủ</a>
+          <a href="shop.html">Sản phẩm</a>
+          <a href="aboutus.html">Về chúng tôi</a>
+          <a href="CartHistory.html">Lịch sử Mua hàng</a>
+          <a href="cart.html" class="nav-cart"
+            >Giỏ hàng <span id="cart-count" class="badge">0</span></a
+          >
+          <a href="admin.html">Quản trị</a>
+          <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <div class="filters">
+          <div class="search">
+            <input id="search-input" type="text" placeholder="Tìm theo tên..." />
+          </div>
+
+          <div class="filter-row">
+            <select id="brand-filter">
+              <option value="All">Tất cả hãng</option>
+              <option value="Apple">Apple</option>
+              <option value="Samsung">Samsung</option>
+              <option value="Xiaomi">Xiaomi</option>
+              <option value="OPPO">OPPO</option>
+            </select>
+
+            <select id="sort-select">
+              <option value="default">Sắp xếp</option>
+              <option value="price-asc">Giá tăng dần</option>
+              <option value="price-desc">Giá giảm dần</option>
+              <option value="name-asc">Tên A→Z</option>
+              <option value="name-desc">Tên Z→A</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="product-list" class="grid products-grid">
+          <!-- JS render danh sách sản phẩm -->
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="logo logo--footer">Phone<span>X</span></div>
+          <p>© 2025 PhoneX Store.</p>
+        </div>
+        <ul>
+          <li><strong>Hỗ trợ</strong></li>
+          <li>FAQ</li>
+          <li>Liên hệ</li>
+        </ul>
+        <ul>
+          <li><strong>Điều khoản</strong></li>
+          <li>Bảo mật</li>
+          <li>Thanh toán</li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- ===== Overlay detail 1000x1000 ===== -->
+    <div id="product-overlay" class="overlay" aria-hidden="true">
+      <div class="overlay-modal" role="dialog" aria-modal="true" aria-label="Chi tiết sản phẩm">
+        <div class="overlay-header">
+          <button id="overlay-close" class="overlay-close" type="button">Đóng</button>
+        </div>
+        <iframe id="overlay-iframe" class="overlay-iframe" src="" title="Chi tiết sản phẩm"></iframe>
+      </div>
+    </div>
+
+    <script src="js/vendor/products.js"></script>
+    <script src="js/vendor/main.js"></script>
+  </body>
+</html>

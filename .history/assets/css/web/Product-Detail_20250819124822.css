@@ -1,0 +1,158 @@
+* { 
+  box-sizing: border-box; /* Tính kích thước phần tử bao gồm cả padding + border (tránh bị to hơn ngoài ý muốn) */
+}
+
+body {
+  margin: 0; /* Xóa khoảng trống mặc định xung quanh body */
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; 
+  /* Dùng font hệ thống, fallback nhiều font phổ biến */
+  color: #111; /* Màu chữ chính: đen xám */
+  background: #fff; /* Nền trắng */
+}
+
+.wrap {
+  display: grid; /* Chia bố cục dạng lưới */
+  grid-template-columns: 1fr 1fr; /* 2 cột bằng nhau (gallery + info) */
+  gap: 20px; /* Khoảng cách giữa 2 cột */
+  height: 100vh; /* Chiếm toàn bộ chiều cao khung (vd: iframe hay viewport) */
+  padding: 20px; /* Lề trong */
+  overflow: auto; /* Nếu nội dung vượt quá thì cuộn trong khung */
+}
+
+.gallery {
+  display: grid; /* Lưới dọc: hero + thumbs */
+  grid-template-rows: 1fr auto; /* Hero chiếm phần còn lại, thumbs nằm dưới */
+  gap: 12px; /* Khoảng cách giữa hero và thumbs */
+  min-height: 0; /* Tránh auto đẩy chiều cao gallery vượt quá wrap */
+}
+
+.hero {
+  width: 100%; /* Chiều ngang full gallery */
+  height: 100%; /* Chiều cao full phần hero */
+  min-height: 380px; /* Đảm bảo tối thiểu đủ lớn */
+  border-radius: 12px; /* Bo góc ảnh */
+  object-fit: cover; /* Giữ tỷ lệ, cắt cho vừa khung */
+  border: 1px solid #eee; /* Viền mảnh xám nhạt */
+}
+
+.thumbs {
+  display: grid; /* Lưới ngang cho ảnh nhỏ */
+  grid-template-columns: repeat(4, 1fr); /* 4 cột đều nhau */
+  gap: 10px; /* Khoảng cách giữa các thumbnail */
+}
+
+.thumbs img {
+  width: 100%; /* Full chiều ngang mỗi cột */
+  height: 80px; /* Chiều cao cố định */
+  object-fit: cover; /* Ảnh hiển thị vừa khung */
+  border-radius: 8px; /* Bo góc thumbnail */
+  border: 1px solid #eee; /* Viền mảnh */
+  cursor: pointer; /* Con trỏ dạng tay khi hover */
+  transition: transform .1s ease; /* Animation phóng nhẹ khi hover */
+}
+
+.thumbs img:hover { 
+  transform: scale(1.02); /* Hover thì phóng to nhẹ */
+}
+
+.info {
+  display: grid; /* Sắp xếp các khối thông tin dạng lưới */
+  gap: 12px; /* Khoảng cách giữa các phần tử */
+  align-content: start; /* Nội dung dồn lên trên */
+}
+
+.title {
+  font-size: 24px; /* Cỡ chữ lớn */
+  line-height: 1.2; /* Chiều cao dòng */
+  margin: 0; /* Bỏ margin mặc định h1/h2 */
+  word-wrap: break-word; /* Tự xuống dòng nếu tên quá dài */
+}
+
+.price { 
+  font-size: 22px; /* Chữ lớn */
+  font-weight: 700; /* Đậm */
+  color: #e11; /* Đỏ tươi (giá) */
+}
+
+.meta { 
+  color: #555; /* Màu xám trung tính cho metadata */
+}
+
+.desc {
+  line-height: 1.6; /* Dễ đọc hơn */
+  white-space: pre-wrap; /* Giữ xuống dòng như trong text gốc */
+  background: #fafafa; /* Nền xám nhạt */
+  border: 1px solid #eee; /* Viền nhạt */
+  border-radius: 8px; /* Bo góc */
+  padding: 12px; /* Khoảng cách trong */
+}
+
+.actions {
+  display: flex; /* Nút nằm ngang */
+  gap: 10px; /* Khoảng cách giữa nút */
+}
+
+.btn {
+  padding: 10px 14px; /* Khoảng cách trong nút */
+  border: 1px solid #111; /* Viền đen */
+  background: #111; /* Nền đen */
+  color: #fff; /* Chữ trắng */
+  border-radius: 8px; /* Bo góc */
+  cursor: pointer; /* Hover hiện bàn tay */
+}
+
+.btn.outline {
+  background: #fff; /* Nút dạng rỗng: nền trắng */
+  color: #111; /* Chữ đen */
+}
+
+.empty {
+  padding: 24px; /* Khoảng cách trong */
+  text-align: center; /* Căn giữa chữ */
+  color: #666; /* Màu xám nhạt */
+}
+
+/* Container cho bộ điều chỉnh số lượng */
+.qty-control {
+  display: flex;          /* Sử dụng flexbox để các phần tử (nút + input + nút) nằm ngang */
+  align-items: center;    /* Căn giữa các phần tử theo trục dọc (giữa chiều cao) */
+  gap: 6px;               /* Khoảng cách giữa các phần tử là 6px */
+}
+
+/* Ô input nhập số lượng */
+.qty-control input {
+  width: 50px;            /* Chiều rộng cố định: 50px */
+  text-align: center;     /* Canh chữ/nội dung vào giữa ô */
+  font-size: 16px;        /* Kích thước chữ 16px */
+  padding: 6px;           /* Khoảng trống trong input: 6px */
+  border: 1px solid #ccc; /* Viền mảnh màu xám nhạt */
+  border-radius: 6px;     /* Bo tròn góc 6px */
+}
+
+
+.price-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fav-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.fav-text {
+  font-size: 14px;
+  color: #aaa; /* màu nhạt mờ */
+}
+
+.actions {
+  margin-top: auto;         /* đẩy xuống cuối */
+  display: flex;
+  justify-content: flex-end; /* căn phải */
+  gap: 10px;
+}
+
+

@@ -1,0 +1,56 @@
+ /* ---------- Toàn bộ trang ---------- */
+    body {
+      font-family: Arial, sans-serif; /* Chọn font chữ cho toàn trang */
+      margin: 0; /* Xóa khoảng trống mặc định của trình duyệt */
+      background-color: black; /* Màu nền đen cho trang */
+      color: #ffffff; /* Màu chữ mặc định là trắng */
+      line-height: 1.6; /* Khoảng cách giữa các dòng chữ */
+    }
+
+    /* ---------- Nội dung chính ---------- */
+    main {
+      max-width: 1100px; /* Giới hạn chiều rộng nội dung để dễ đọc */
+      margin: 40px auto; /* Căn giữa nội dung, cách trên/dưới 40px */
+      padding: 0 20px; /* Chừa khoảng cách hai bên để chữ không sát mép */
+      border-radius: 8px; /* Bo tròn nhẹ 8px cho góc khung */
+      box-shadow: 0 0 10px rgba(0,0,0,0.05); /* Đổ bóng nhẹ xung quanh */
+    }
+
+    /* ---------- Tiêu đề ---------- */
+    h1, h2 {
+      color: #476; /* Màu xanh lá đậm cho tiêu đề */
+    }
+
+    /* ---------- Mỗi section cách nhau ---------- */
+    section {
+      margin-bottom: 40px; /* Khoảng cách 40px giữa các phần */
+    }
+
+    /* ---------- Khu vực đội ngũ ---------- */
+    .team {
+      display: grid; /* Dùng lưới để sắp xếp thành nhiều cột */
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+      /* Tự chia cột, mỗi cột tối thiểu 220px, tối đa chiếm hết chiều rộng */
+      gap: 20px; /* Khoảng cách giữa các ô */
+    }
+
+    /* ---------- Mỗi thành viên ---------- */
+    .team-member {
+      text-align: center; /* Căn giữa nội dung bên trong */
+      padding: 15px; /* Khoảng trống bên trong ô */
+      border: 1px solid #ddd; /* Viền mỏng màu xám nhạt */
+      border-radius: 8px; /* Bo tròn góc ô */
+      background-color: #290043; /* Neon tím */
+      color: #000; /* Chữ đen để nổi trên nền neon sáng */
+      box-shadow: 0 0 10px #290043, 0 0 20px #6f6575, 0 0 40px #ffffff; /* Hiệu ứng glow */
+      color: #ffffff /* Màu chữ mặc định là trắng */
+}
+
+    /* ---------- Ảnh thành viên ---------- */
+    .team-member img {
+      width: 100px; /* Chiều rộng ảnh */
+      height: 100px; /* Chiều cao ảnh */
+      object-fit: cover; /* Cắt ảnh để vừa khung */
+      border-radius: 50%; /* Bo tròn ảnh thành hình tròn */
+      margin-bottom: 10px; /* Cách ảnh với tên 10px */
+    }

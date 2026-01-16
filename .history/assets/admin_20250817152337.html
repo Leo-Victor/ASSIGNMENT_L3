@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneX Store – Quản trị</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <style>
+    /* xử lý xuống dòng tên */
+    #admin-table td {
+      max-width: 200px;
+      word-wrap: break-word;
+      white-space: normal;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a class="logo" href="index.html">Phone<span>X</span></a>
+      <nav class="nav">
+        <a href="index.html" class="active">Trang chủ</a>
+        <a href="shop.html">Sản phẩm</a>
+        <a href="aboutus.html">Về chúng tôi</a>
+        <a href="CartHistory.html">Lịch sử Mua Hàng</a>
+        <a href="cart.html" class="nav-cart">Giỏ hàng <span id="cart-count" class="badge">0</span></a>
+        <a href="admin.html">Quản trị</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container admin">
+      <div class="admin-card">
+        <h1>Quản lý sản phẩm</h1>
+        <form id="product-form" class="admin-form" novalidate>
+
+          <div class="form-grid">
+            <div class="form-row">
+                <label>Tên sản phẩm</label>
+                <input type="text" id="p-name" placeholder="VD: iPhone 14 Pro Max" required />
+                <small class="error" data-for="p-name"></small>
+              </div>
+
+              <div class="form-row">
+                <label>Giá (₫)</label>
+                <input type="number" id="p-price" min="0" step="1" placeholder="29990000" required />
+                <small class="error" data-for="p-price"></small>
+              </div>
+
+              <div class="form-row">
+                <label>Số lượng</label>
+                <input type="number" id="p-quantity" min="0" max="1000" step="1" placeholder="0" required />
+                <small class="error" data-for="p-quantity"></small>
+              </div>
+
+            <div class="form-row">
+              <label>Hãng</label>
+              <select id="p-brand">
+                <option>Apple</option>
+                <option>Samsung</option>
+                <option>Xiaomi</option>
+                <option>OPPO</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label>Ảnh (URL)</label>
+              <input type="text" id="p-image" placeholder="images/phones/iphone14promax.jpg" />
+            </div>
+
+            <div class="form-row">
+              <label>Ảnh 2 (URL)</label>
+              <input type="text" id="p-image2" placeholder="images/phones/img2.jpg" />
+            </div>
+
+            <div class="form-row">
+              <label>Ảnh 3 (URL)</label>
+              <input type="text" id="p-image3" placeholder="images/phones/img3.jpg" />
+            </div>
+            
+            <div class="form-row">
+              <label>Ảnh 4 (URL)</label>
+              <input type="text" id="p-image4" placeholder="images/phones/img4.jpg" />
+            </div>
+
+          </div>
+
+          <div class="form-row">
+            <label>Mô tả</label>
+            <textarea id="p-desc" rows="3" placeholder="Màn hình..., chip..."></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Lưu sản phẩm</button>
+            <button class="btn btn-outline" type="reset">Làm mới</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Danh sách sản phẩm -->
+      <div class="admin-card">
+        <div class="section-head">
+          <h2>Danh sách sản phẩm</h2>
+          <div class="hint">(Sẽ được render bằng LocalStorage)</div>
+        </div>
+        
+        <div class="filter-row">
+          <label for="brand-filter">Lọc theo hãng:</label>
+          <select id="brand-filter">
+            <option value="All">Tất cả hãng</option>
+            <option value="Apple">Apple</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Xiaomi">Xiaomi</option>
+            <option value="OPPO">OPPO</option>
+          </select>
+
+          <label for="sort-select">- Sắp xếp: </label>
+          <select id="sort-select">
+            <option value="default">Sắp xếp</option>
+            <option value="price-asc">Giá tăng dần</option>
+            <option value="price-desc">Giá giảm dần</option>
+            <option value="name-asc">Tên A→Z</option>
+            <option value="name-desc">Tên Z→A</option>
+          </select>
+        </div>
+
+        <table class="table" id="admin-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Tên</th>
+              <th>Giá</th>
+              <th>Số lượng</th>
+              <th>Hãng</th>
+              <th>Ảnh</th>
+              <th>Mô tả</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- JS render -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="logo logo--footer">Phone<span>X</span></div>
+      <p>© 2025 PhoneX Store.</p>
+    </div>
+  </footer>
+
+  <script src="js/vendor/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhoneX Store – Giỏ hàng</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-wrap">
+        <a class="logo" href="index.html">Phone<span>X</span></a>
+        <nav class="nav">
+          <a href="index.html" class="active">Trang chủ</a>
+          <a href="shop.html">Sản phẩm</a>
+          <a href="aboutus.html">Về chúng tôi</a>
+          <a href="CartHistory.html">Lịch sử Mua hàng</a>
+          <a href="cart.html" class="nav-cart"
+            >Giỏ hàng <span id="cart-count" class="badge">0</span></a
+          >
+          <a href="admin.html">Quản trị</a>
+          <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- <main class="section">
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: 30px;">LỊCH SỬ MUA HÀNG CỦA BẠN</h2>
+		    <div class="purchase-history" style="max-width: 1000px; margin: 0 auto;">
+		        <table style="width: 100%; border-collapse: collapse; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+		            <thead style="background-color: #333; color: #fff;">
+		                <tr>
+		                    <th style="padding: 12px;">Ngày Mua</th>
+		                    <th style="padding: 12px;">Mã Đơn Hàng</th>
+		                    <th style="padding: 12px;">Sản Phẩm</th>
+		                </tr>
+		            </thead>
+		            <tbody>
+                        JS render dòng sản phẩm 
+		            </tbody>
+		        </table>
+		    </div>
+		</main>
+    </div>
+  </main> -->
+
+    <main class="section">
+      <div class="container">
+        <h2 style="text-align: center; margin-bottom: 30px">
+          LỊCH SỬ MUA HÀNG CỦA BẠN
+        </h2>
+        <div class="purchase-history" style="max-width: 1000px; margin: 0 auto">
+          <table
+            style="
+              width: 100%;
+              border-collapse: collapse;
+              box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);"
+          >
+            <thead style="background-color: #333; color: #fff">
+              <tr>
+                <th style="padding: 12px">Ngày Mua</th>
+                <th style="padding: 12px">Mã Đơn Hàng</th>
+                <th style="padding: 12px">Sản Phẩm</th>
+              </tr>
+            </thead>
+            <tbody id="history-body">
+              <!-- JS render dòng sản phẩm -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/Website/CartHistory.js"></script>
+
+    <!-- <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="logo logo--footer">Phone<span>X</span></div>
+      <p>© 2025 PhoneX Store.</p>
+    </div>
+  </footer> -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="logo logo--footer">Phone<span>X</span></div>
+          <p>© 2025 PhoneX Store. Bảo lưu mọi quyền.</p>
+        </div>
+        <ul>
+          <li><strong>Liên hệ</strong></li>
+          <li>Email: support@phonex.vn</li>
+          <li>Hotline: 1900 1234</li>
+        </ul>
+        <ul>
+          <li><strong>Chính sách</strong></li>
+          <li>Bảo hành</li>
+          <li>Đổi trả</li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+  </body>
+</html>
